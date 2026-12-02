@@ -14,7 +14,7 @@
 ![Tokens](https://img.shields.io/badge/Tokens-12372F) ![Pixel art](https://img.shields.io/badge/Pixel_art-12372F) [![License MIT](https://img.shields.io/badge/License_MIT-F4B331)](LICENSE)
 
 Parte do Sotaque, tutor de idiomas para brasileiros:<br>
-[core-api](https://github.com/DaviAlcanfor/sotaque-core-api) · [agents](https://github.com/DaviAlcanfor/sotaque-agents) · [channels](https://github.com/DaviAlcanfor/sotaque-channels) · [app](https://github.com/DaviAlcanfor/sotaque-app) · **design-system** · [site](https://github.com/DaviAlcanfor/sotaque-site)
+[core-api](https://github.com/DaviAlcanfor/sotaque-core-api) · [agents](https://github.com/DaviAlcanfor/sotaque-agents) · [channels](https://github.com/DaviAlcanfor/sotaque-channels) · [app](https://github.com/DaviAlcanfor/sotaque-app) · [database](https://github.com/DaviAlcanfor/sotaque-database) · **design-system** · [site](https://github.com/DaviAlcanfor/sotaque-site)
 
 </div>
 

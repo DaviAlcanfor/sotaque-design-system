@@ -10,7 +10,7 @@ GH = "https://github.com/DaviAlcanfor"
 RAW = "https://raw.githubusercontent.com/DaviAlcanfor/sotaque-design-system/main/brand"
 SITE = "https://davialcanfor.github.io/sotaque-site/"
 
-REPOS = ["core-api", "agents", "channels", "app", "design-system", "site"]
+REPOS = ["core-api", "agents", "channels", "app", "database", "design-system", "site"]
 
 
 def badge(label: str, color: str, logo: str = "", link: str = "") -> str:
@@ -32,6 +32,8 @@ META = {
                  [PYTHON, badge("FastAPI", "12372F", "fastapi"), badge("WhatsApp Cloud API", "12372F", "whatsapp"), TYPED, LICENSE]),
     "app": ("App mobile em Kotlin Multiplatform.", "app",
             [badge("Kotlin 2.4", "12372F", "kotlin"), badge("Compose Multiplatform", "12372F", "jetpackcompose"), badge("Android", "12372F", "android"), LICENSE]),
+    "database": ("Schema de análise, views, triggers, procedures e dados fictícios para o BI.", "serviço",
+                 [badge("PostgreSQL 16", "12372F", "postgresql"), badge("SQL", "12372F"), LICENSE]),
     "design-system": ("Marca, tokens, componentes, pixel art e telas de referência.", "conteúdo",
                       [badge("Tokens", "12372F"), badge("Pixel art", "12372F"), LICENSE]),
     "site": ("Site e landing page.", "conteúdo",
