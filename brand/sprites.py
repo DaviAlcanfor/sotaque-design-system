@@ -54,14 +54,38 @@ def volume(rows: list[str]) -> list[str]:
     return paint(rows, [(4, 0), (6, 15), (8, 0), (10, 15)], "H")
 
 
+def masculine(rows: list[str]) -> list[str]:
+    """Sobrancelhas, sem blush, maxilar e pescoço mais largos."""
+    rows = paint(rows, [(5, 5), (5, 6), (5, 9), (5, 10)], "H", over="s")
+    rows = [row.replace("p", "s") for row in rows]
+    rows = paint(rows, [(9, 4), (9, 11), (10, 5), (10, 10)], "s")
+    return paint(rows, [(11, 6), (11, 9)], "s", over="C")
+
+
+def fringe(rows: list[str]) -> list[str]:
+    """Franja caindo de lado."""
+    return paint(rows, [(4, 5), (4, 6), (4, 7), (5, 4)], "H", over="s")
+
+
+def curls(rows: list[str]) -> list[str]:
+    """Cabelo cacheado com volume em cima."""
+    return paint(rows, [(0, 5), (0, 6), (0, 9), (0, 10), (1, 4), (1, 11), (2, 3), (2, 12)], "H")
+
+
+def stubble(rows: list[str]) -> list[str]:
+    """Barba por fazer no queixo."""
+    return paint(rows, [(8, 4), (8, 5), (8, 6), (8, 9), (8, 10), (8, 11), (9, 5), (9, 6), (9, 7), (9, 8), (9, 9), (9, 10)], "b", over="s")
+
+
 SKIN = {"K": "#12372F", "k": "#8E3B2A"}
 
+# Metade homens, metade mulheres (issue #1): Sam, Lin e Luca; Camille, Lucía e Layla.
 TUTORS = {
-    "sam": (SHORT, {"H": "#6B3E1F", "s": "#E8B48A", "p": "#E39A7A", "C": "#2457C5"}),
+    "sam": (masculine(SHORT), {"H": "#6B3E1F", "s": "#E8B48A", "p": "#E39A7A", "C": "#2457C5"}),
     "camille": (paint(bob(SHORT), [(3, 11)], "Y", over="H"), {"H": "#3B2418", "s": "#F2CDA8", "p": "#EBA48A", "C": "#4A3FB8"}),
     "lucia": (paint(long(SHORT), [(9, 4), (9, 11)], "Y", over="H"), {"H": "#2B1A12", "s": "#C68A5E", "p": "#B87050", "C": "#B4501A"}),
-    "giulia": (paint(long(SHORT), sides(range(9, 12, 2), [1, 14]), "H"), {"H": "#8C3B1E", "s": "#F0C7A0", "p": "#E8A080", "C": "#1E7A45"}),
-    "lin": (bob(bangs(SHORT)), {"H": "#121212", "s": "#EFC9A2", "p": "#E6A487", "C": "#B02840"}),
+    "luca": (stubble(curls(masculine(SHORT))), {"H": "#3A2514", "s": "#E9B98F", "p": "#E39A7A", "b": "#C99A72", "C": "#1E7A45"}),
+    "lin": (fringe(masculine(SHORT)), {"H": "#121212", "s": "#EFC9A2", "p": "#E6A487", "C": "#B02840"}),
     "layla": (volume(long(SHORT)), {"H": "#1B120D", "s": "#A86B45", "p": "#94573A", "C": "#0F6E62"}),
 }
 

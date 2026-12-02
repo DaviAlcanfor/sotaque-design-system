@@ -2,7 +2,7 @@
 
 **Sotaque** é um tutor de idiomas para brasileiros, do A1 ao B2. Você conversa por texto ou áudio, recebe a correção na hora, explicada em português, e revisa o que errou no dia certo.
 
-Seis idiomas, cada um com seu tutor: inglês (Sam), francês (Camille), espanhol (Lucía), italiano (Giulia), chinês (Lin) e árabe (Layla).
+Seis idiomas, cada um com seu tutor: inglês (Sam), francês (Camille), espanhol (Lucía), italiano (Luca), chinês (Lin) e árabe (Layla).
 
 ## Repositórios
 
