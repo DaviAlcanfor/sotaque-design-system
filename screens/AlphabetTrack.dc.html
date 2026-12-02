@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Trilha do alfabeto</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sotaque/tokens.css">
+<link rel="stylesheet" href="ds/sotaque/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..800,100&amp;family=Figtree:wght@400;500;600;700&amp;family=Noto+Naskh+Arabic:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#12372F}a:hover{color:#0A211C}
+.ar{font-family:"Noto Naskh Arabic",var(--font-target)}
+.lesson{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:var(--surface);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);text-decoration:none;color:var(--ink)}
+.lesson .n{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:999px;background:var(--surface-sunk);font:700 14px/1 var(--font-text);color:var(--ink-muted)}
+.lesson.done .n{background:var(--success);color:#fff}
+.lesson.now{border-color:var(--ink);box-shadow:0 3px 0 var(--ink);background:var(--mostarda-soft)}
+.lesson.now .n{background:#12372F;color:#EEF4EC}
+.lesson.locked{opacity:.55;box-shadow:none}
+.lesson .letters{display:flex;gap:10px;font-size:28px;line-height:36px}
+.lesson .meta{margin-left:auto;font:600 13px/18px var(--font-text);color:var(--ink-muted)}
+</style>
+</helmet>
+<div class="sq" style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); overflow: hidden">
+  <div style="background: #12372F; color: #EEF4EC; padding: 52px 16px 22px; border-radius: 0 0 28px 28px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <a href="Main.dc.html" aria-label="Voltar" style="display: grid; place-items: center; width: 40px; height: 40px; color: #EEF4EC"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <div style="flex: 1">
+        <div class="sq-display" style="font-size: 24px; line-height: 30px; font-weight: 700">Alfabeto árabe</div>
+        <div style="font: 500 13px/18px var(--font-text); color: #8FB3A6">Com Layla · da direita para a esquerda</div>
+      </div>
+      <img src="/_blob/8af3a9c1b19e94e846181c901b45760f" alt="Layla" width="48" height="48" style="border-radius: 999px; background: #FBE3A6; image-rendering: pixelated">
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; margin-top: 18px">
+      <div class="sq-progress" style="flex: 1; background: rgba(238,244,236,.15)" role="progressbar" aria-valuenow="6" aria-valuemin="0" aria-valuemax="28" aria-label="6 de 28 letras"><div class="sq-progress__fill" style="width: 21%; background: #F4B331"></div></div>
+      <span style="font: 700 14px/18px var(--font-text)">6 de 28 letras</span>
+    </div>
+  </div>
+
+  <div style="flex: 1; display: grid; gap: 10px; align-content: start; padding: 18px 16px; overflow: hidden">
+    <a class="lesson done" href="AlphabetLesson.dc.html"><span class="n">✓</span><span class="letters ar" dir="rtl">ا ب ت</span><span class="meta">revisado</span></a>
+    <a class="lesson done" href="AlphabetLesson.dc.html"><span class="n">✓</span><span class="letters ar" dir="rtl">ث ج ح</span><span class="meta">2 vencem hoje</span></a>
+    <a class="lesson now" href="AlphabetLesson.dc.html"><span class="n">3</span><span class="letters ar" dir="rtl">خ د ذ</span><span class="meta" style="color: var(--ink)">Começar ›</span></a>
+    <div class="lesson locked"><span class="n">4</span><span class="letters ar" dir="rtl">ر ز س</span><span class="meta">bloqueada</span></div>
+    <div class="lesson locked"><span class="n">5</span><span class="letters ar" dir="rtl">ش ص ض</span><span class="meta">bloqueada</span></div>
+    <div class="lesson locked"><span class="n">6</span><span class="letters ar" dir="rtl">ط ظ ع</span><span class="meta">bloqueada</span></div>
+
+    <div class="sq-tico" style="margin-top: 6px">
+      <img src="/_blob/7bf818a6f7ff49735ed4b23f59a491b0" alt="" width="48" height="48" style="width: 48px; height: 48px">
+      <div class="sq-tico__bubble" style="font-size: 15px">3 letras por lição. Cada uma vira carta na sua revisão.</div>
+    </div>
+  </div>
+
+  <div style="padding: 8px 16px 32px">
+    <a class="sq-btn sq-btn--primary sq-btn--block" href="AlphabetLesson.dc.html" style="text-decoration: none; box-sizing: border-box">Continuar lição 3</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* Sotaque — generated from tokens.json */
+:root, [data-theme="light"] {
+  --floresta: #12372F;
+  --floresta-edge: #0A211C;
+  --mostarda: #F4B331;
+  --mostarda-edge: #C98A12;
+  --mostarda-soft: #FCEFC9;
+  --folha: #3E9B5C;
+  --salvia: #8FB3A6;
+  --primary: var(--floresta);
+  --primary-edge: var(--floresta-edge);
+  --on-primary: #EEF4EC;
+  --success: #2A7246;
+  --success-soft: #DCEFE0;
+  --danger: #B5432A;
+  --danger-soft: #F8E1DA;
+  --bg: #EEF4EC;
+  --surface: #FFFFFF;
+  --surface-sunk: #E1EAE0;
+  --line: #D3DED2;
+  --line-strong: #7E8F86;
+  --ink: #12372F;
+  --ink-muted: #4C6158;
+  --focus: #1D5FBF;
+  --lang-en: #2457C5;
+  --lang-fr: #4A3FB8;
+  --lang-es: #B4501A;
+  --lang-it: #1E7A45;
+  --lang-zh: #B02840;
+  --lang-ar: #0F6E62;
+  --shadow-card: 0 2px 0 rgba(18, 55, 47, 0.10);
+}
+[data-theme="dark"] {
+  --floresta: #12372F;
+  --floresta-edge: #0A211C;
+  --mostarda: #F4B331;
+  --mostarda-edge: #C98A12;
+  --mostarda-soft: #3A3216;
+  --folha: #5CC07B;
+  --salvia: #8FB3A6;
+  --primary: var(--mostarda);
+  --primary-edge: var(--mostarda-edge);
+  --on-primary: #12372F;
+  --success: #6FCF8E;
+  --success-soft: #173B26;
+  --danger: #FF9A80;
+  --danger-soft: #42211A;
+  --bg: #0D2621;
+  --surface: #153A32;
+  --surface-sunk: #0A1E1A;
+  --line: #24493F;
+  --line-strong: #6F918A;
+  --ink: #EEF4EC;
+  --ink-muted: #A9C2B8;
+  --focus: #9CC2FF;
+  --lang-en: #2457C5;
+  --lang-fr: #4A3FB8;
+  --lang-es: #B4501A;
+  --lang-it: #1E7A45;
+  --lang-zh: #B02840;
+  --lang-ar: #0F6E62;
+  --shadow-card: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --font-display: Fraunces, Georgia, serif;
+  --font-text: Figtree, system-ui, sans-serif;
+  --font-target: Figtree, "Noto Sans SC", "Noto Naskh Arabic", system-ui, sans-serif;
+}
+.display { font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -0.5px; }
+.title-lg { font-family: var(--font-display); font-size: 28px; line-height: 32px; font-weight: 700; }
+.title { font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 700; }
+.stat { font-family: var(--font-display); font-size: 36px; line-height: 38px; font-weight: 800; }
+.body-lg { font-family: var(--font-text); font-size: 17px; line-height: 26px; font-weight: 400; }
+.body { font-family: var(--font-text); font-size: 15px; line-height: 22px; font-weight: 400; }
+.label { font-family: var(--font-text); font-size: 15px; line-height: 20px; font-weight: 700; }
+.caption { font-family: var(--font-text); font-size: 13px; line-height: 18px; font-weight: 500; }
+.target-lg { font-family: var(--font-target); font-size: 32px; line-height: 44px; font-weight: 600; }

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Plano de notificações</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/sotaque/tokens.css">
+<link rel="stylesheet" href="ds/sotaque/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..800,100&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#12372F}a:hover{color:#0A211C}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+th{text-align:left;padding:12px 14px;background:#12372F;color:#EEF4EC;font:700 13px/18px var(--font-text)}
+td{vertical-align:top;padding:12px 14px;border-top:1px solid var(--line);font:400 14px/20px var(--font-text)}
+td b{font-weight:700}
+td q{quotes:none;font-style:italic;color:var(--ink-muted)}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font:700 12px/18px var(--font-text);white-space:nowrap}
+.p1{background:#12372F;color:#EEF4EC}.p2{background:#F4B331;color:#12372F}.p3{background:var(--surface-sunk);color:var(--ink)}
+.rule{display:grid;gap:4px;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.rule b{font:700 15px/20px var(--font-text)}
+.rule span{font:400 14px/20px var(--font-text);color:var(--ink-muted)}
+</style>
+</helmet>
+<div class="sq" style="width: 1280px; box-sizing: border-box; padding: 48px; background: var(--bg); display: grid; gap: 28px">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between">
+    <div>
+      <div class="sq-display" style="font-size: 40px; line-height: 46px; font-weight: 800">Plano de notificações</div>
+      <div style="font: 500 16px/24px var(--font-text); color: var(--ink-muted)">Push no app; template no WhatsApp para quem não tem app. Parte do cron atual de lembretes (<code>domain/reminders.py</code>).</div>
+    </div>
+    <img src="/_blob/7bf818a6f7ff49735ed4b23f59a491b0" alt="" width="72" height="72" style="image-rendering: pixelated">
+  </div>
+
+  <table>
+    <thead><tr><th style="width: 160px">Tipo</th><th style="width: 260px">Quando dispara</th><th style="width: 130px">Horário</th><th style="width: 90px">Prioridade</th><th>Exemplo (voz do tutor)</th><th style="width: 140px">Abre em</th></tr></thead>
+    <tbody>
+      <tr><td><b>Revisão vencida</b></td><td>Há cartas vencidas e o aluno não revisou hoje. Já existe no cron.</td><td>Horário do aluno (padrão 09h e 19h)</td><td><span class="tag p1">1</span></td><td><q>Bonsoir ! 6 cartas vencem hoje. Leva uns 3 minutos.</q></td><td>Revisão</td></tr>
+      <tr><td><b>Lição do alfabeto</b></td><td>Sem cartas vencidas, idioma ZH/AR e trilha incompleta. Já existe no cron.</td><td>Horário do aluno</td><td><span class="tag p1">1</span></td><td><q>Hoje tem 3 letras novas: خ د ذ.</q></td><td>Lição do alfabeto</td></tr>
+      <tr><td><b>Streak em risco</b></td><td>Streak ≥ 3 dias e nenhuma prática hoje.</td><td>20h</td><td><span class="tag p2">2</span></td><td><q>🔥 Seus 12 dias acabam à meia-noite. Uma frase já conta.</q></td><td>Conversa</td></tr>
+      <tr><td><b>Missão do dia</b></td><td>Aluno ativo nos últimos 7 dias; uma por dia.</td><td>09h</td><td><span class="tag p2">2</span></td><td><q>🎯 Missão: Na padaria. Camille faz a padeira.</q></td><td>Conversa (missão)</td></tr>
+      <tr><td><b>Resumo da semana</b></td><td>Domingo, se praticou na semana. Precisa dos snapshots semanais.</td><td>Domingo 18h</td><td><span class="tag p3">3</span></td><td><q>47 palavras novas e 94% de acerto. O passé composé melhorou!</q></td><td>Progresso</td></tr>
+      <tr><td><b>Volta</b></td><td>3 dias sem praticar; depois 7; depois para.</td><td>Horário do aluno</td><td><span class="tag p3">3</span></td><td><q>Camille guardou uma história para você. 2 minutos?</q></td><td>Conversa</td></tr>
+    </tbody>
+  </table>
+
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px">
+    <div class="rule"><b>No máximo 2 por dia</b><span>Se várias disparam, manda a de menor número de prioridade. Nunca duas no mesmo período.</span></div>
+    <div class="rule"><b>Silêncio 22h–8h</b><span>No fuso do aluno. Fora disso, só no horário que ele escolheu em /lembretes.</span></div>
+    <div class="rule"><b>Praticou hoje? Para.</b><span>Revisão, streak, missão e volta somem no dia em que ele já praticou. Só o resumo da semana fica.</span></div>
+    <div class="rule"><b>Desliga sozinho</b><span>Sem abrir nada por 3 notificações seguidas, cai para 1 por semana. 30 dias: para.</span></div>
+    <div class="rule"><b>WhatsApp é a segunda opção</b><span>Com app instalado, só push. Sem app: dentro da janela de 24h, mensagem normal; fora dela, template aprovado e só para a allowlist.</span></div>
+    <div class="rule"><b>Voz do tutor</b><span>Título é o nome do tutor; texto curto, primeira frase no idioma, resto em português. Emoji só os do produto (🔥 🎯).</span></div>
+    <div class="rule"><b>Sempre com destino</b><span>Toda notificação abre a tela certa (deep link), nunca a Home genérica.</span></div>
+    <div class="rule"><b>Pedir permissão na hora certa</b><span>Pedir push depois da primeira conversa concluída, não na abertura do app.</span></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
