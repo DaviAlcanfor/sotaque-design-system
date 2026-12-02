@@ -170,6 +170,54 @@ ICONS = {
 }
 
 
+CULTURE_COLORS = {
+    **ICON_COLORS,
+    "R": "#D0533A",  # vermelho (lanterna, pepperoni)
+    "T": "#D9C08A",  # pedra do Big Ben
+    "O": "#C98A12",  # dourado escuro
+}
+
+# Um objeto por país do idioma, para enfeitar a landing (nunca no lugar da bandeira).
+CULTURE = {
+    "fr-croissant": [
+        "................", "................", "................", "................",
+        "................", "......KKKK......", "....KKnnnnKK....", "...KnnNnnNnnK...",
+        "..KnNnnNnnNnnK..", ".KnNnK....KnNnK.", ".KnnK......KnnK.", ".KKK........KKK.",
+        "................", "................", "................", "................",
+    ],
+    "en-bigben": [
+        ".......KK.......", ".......KK.......", "......KYYK......", ".....KYYYYK.....",
+        ".....KKKKKK.....", ".....KWWWWK.....", ".....KWKKWK.....", ".....KWWWWK.....",
+        ".....KKKKKK.....", ".....KTTTTK.....", ".....KTKKTK.....", ".....KTTTTK.....",
+        ".....KTKKTK.....", ".....KTTTTK.....", "....KKKKKKKK....", "................",
+    ],
+    "es-guitarra": [
+        ".......KK.......", ".......KK.......", ".......NN.......", ".......NN.......",
+        ".......NN.......", ".......NN.......", ".....KKNNKK.....", "....KnnNNnnK....",
+        "....KnnnnnnK....", ".....KnnnnK.....", "....KnnKKnnK....", "...KnnnKKnnnK...",
+        "...KnnnnnnnnK...", "...KnnnNNnnnK...", "....KnnnnnnK....", ".....KKKKKK.....",
+    ],
+    "it-pizza": [
+        "................", "................", ".KKKKKKKKKKKKKK.", ".KccccccccccccK.",
+        "..KYYRRYYYYRYK..", "..KYYRRYYYYYYK..", "...KYYYYRRYYK...", "...KYYYYRRYYK...",
+        "....KYRYYYYK....", "....KYYYYYYK....", ".....KYYYYK.....", ".....KYRYYK.....",
+        "......KYYK......", ".......KK.......", "................", "................",
+    ],
+    "zh-lanterna": [
+        ".......KK.......", "......KYYK......", "....KKKKKKKK....", "...KRRRRRRRRK...",
+        "..KRRYRRRRYRRK..", "..KRRYRRRRYRRK..", "..KRRYRRRRYRRK..", "..KRRYRRRRYRRK..",
+        "...KRRRRRRRRK...", "....KKKKKKKK....", "......KYYK......", ".......YY.......",
+        ".......YY.......", "......Y..Y......", "................", "................",
+    ],
+    "ar-dallah": [
+        "................", ".......KK.......", "......KYYK......", ".....KYYYYK.....",
+        "......KYYK......", "......KYYK.KK...", ".....KYYYYKYK...", "..K.KYYYYYYK....",
+        "..KKYYYYYYYOK...", "..K.KYYYYYYOK...", "...KKYYYYYYOK...", "....KYYYYYOK....",
+        ".....KKKKKK.....", "....KYYYYYOK....", "....KKKKKKKK....", "................",
+    ],
+}
+
+
 def svg(rows: list[str], colors: dict[str, str], label: str) -> str:
     assert all(len(r) == 16 for r in rows) and len(rows) == 16, label
     rects = "".join(
@@ -190,6 +238,8 @@ for name, (rows, colors) in TUTORS.items():
     (out / f"tutor-{name}.svg").write_text(svg(rows, {**SKIN, "Y": "#F4B331", **colors}, name), encoding="utf8")
 for name, rows in ICONS.items():
     (out / f"topic-{name}.svg").write_text(svg(rows, ICON_COLORS, name), encoding="utf8")
+for name, rows in CULTURE.items():
+    (out / f"culture-{name}.svg").write_text(svg(rows, CULTURE_COLORS, name), encoding="utf8")
 
 preview = "".join(
     f'<figure style="margin:0;text-align:center"><img src="{p.name}" width="128" height="128" '
