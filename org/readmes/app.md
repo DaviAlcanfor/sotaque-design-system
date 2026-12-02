@@ -1,0 +1,76 @@
+## Sobre
+
+O app do Sotaque em Kotlin Multiplatform com Compose Multiplatform: telas e lógica ficam em `shared/` e rodam no Android e no iOS. Fala só com o [sotaque-core-api](https://github.com/DaviAlcanfor/sotaque-core-api); toda regra de produto (conta, progresso, revisão) mora lá.
+
+Estado: **protótipo**, Android primeiro. O iOS já está no código comum, mas só compila no macOS.
+
+### Telas
+
+As telas de referência estão no [sotaque-design-system](https://github.com/DaviAlcanfor/sotaque-design-system/tree/main/screens).
+
+| Tela | Referência | No app |
+|---|---|---|
+| Login e cadastro | | Pronta |
+| Escolha de idioma e nível | `Language.dc.html` | Pronta |
+| Home com os tópicos | `Main.dc.html` | Pronta (sem streak nem missão ainda) |
+| Lição com as expressões | | Pronta, com árabe da direita para a esquerda |
+| Conversa com correção | `Chat.dc.html` | Falta |
+| Conversa por áudio | `Voice.dc.html` | Falta |
+| Revisão (flashcard) | `Review.dc.html` | Falta |
+| Quiz | `Quiz.dc.html` | Falta |
+| Trilha e lição do alfabeto | `AlphabetTrack.dc.html`, `AlphabetLesson.dc.html` | Falta |
+| Progresso | `Progress.dc.html` | Falta |
+| Notificações | `Notifications.dc.html`, `NotificationPlan.dc.html` | Falta |
+
+## Começando
+
+Pré-requisitos: Android Studio (traz o JDK) e o core-api rodando.
+
+1. Suba o core-api aceitando o endereço do emulador:
+
+   ```sh
+   cd sotaque-core-api
+   export DJANGO_DEBUG=1 DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,10.0.2.2
+   uv run python manage.py migrate && uv run python manage.py loaddata demo_fr
+   uv run python manage.py runserver 0.0.0.0:8000
+   ```
+
+2. Abra esta pasta no Android Studio e rode `androidApp` num emulador.
+
+Pela linha de comando:
+
+```sh
+./gradlew :androidApp:assembleDebug     # APK em androidApp/build/outputs/apk/debug/
+./gradlew :androidApp:installDebug      # instala no emulador ou celular conectado
+```
+
+## Configuração
+
+O endereço do core-api vem de `sotaque.apiBaseUrl` em `gradle.properties`. O padrão `http://10.0.2.2:8000/` é o seu computador visto de dentro do emulador. Num celular de verdade, use o IP do computador na rede (`-Psotaque.apiBaseUrl=http://192.168.0.10:8000/`) e acrescente esse IP em `androidApp/src/main/res/xml/network_security_config.xml`.
+
+## Testes e qualidade
+
+```sh
+./gradlew :shared:testAndroidHostTest
+```
+
+Rodam no computador, sem emulador: o core-api é simulado com o `MockEngine` do Ktor.
+
+## Estrutura
+
+| Pasta | Responsabilidade |
+|---|---|
+| `androidApp/` | Activity, ícone, onde guardar a sessão, endereço do core-api |
+| `shared/src/commonMain/.../App.kt` | Tema e navegação; recebe `AppConfig` da plataforma |
+| `shared/src/commonMain/.../core/` | Cliente do core-api, modelos, rotas e estado de carregamento |
+| `shared/src/commonMain/.../designsystem/` | Cores, fontes, botões, Tico, pixel art e bandeiras |
+| `shared/src/commonMain/.../feature/<nome>/` | Uma pasta por tela: ViewModel e Composable |
+| `shared/src/iosMain/` | Ponto de entrada do iOS |
+
+## Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Regras de código do app |
+| [NOTICE.md](NOTICE.md) | Fontes de terceiros e licença da marca |
+| [Plano do app](https://github.com/DaviAlcanfor/sotaque-core-api/blob/main/docs/app-mobile.md) | Fases, arquitetura e notificações |
