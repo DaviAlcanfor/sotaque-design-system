@@ -1,4 +1,4 @@
-Logos e mascote. Wordmark e monograma vêm do banner original (docs/assets/banner.svg no repo), sem redesenho.
+Logos e mascote. Wordmark e monograma vêm do banner original (assets/banner.svg), sem redesenho.
 
 - `sotaque-logo.svg`: wordmark floresta + acentos mostarda, para fundo claro.
 - `sotaque-logo-reverse.svg`: wordmark creme, para `floresta` e Noite.

@@ -1,4 +1,4 @@
-"""Logo, monograma e mascote a partir do banner original (docs/assets/banner.svg)."""
+"""Logo, monograma e mascote a partir do banner original (assets/banner.svg)."""
 
 import re
 import sys

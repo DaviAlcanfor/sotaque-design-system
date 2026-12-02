@@ -4,7 +4,7 @@ Sotaque é um tutor de idiomas (francês, inglês, espanhol, italiano, chinês e
 
 ![Sotaque](brand/sotaque-logo.svg)
 
-Pastas: `brand/` (logo, monograma, ícone, Tico em pixel art e os scripts que os geram a partir de `docs/assets/banner.svg`), `tokens/` (cores, tipo, espaço e as classes `sq-*`), `screens/` (telas-base do app e da landing; as imagens apontam para `/_blob/…` do canvas, troque por `brand/` ao reaproveitar), `references/` (inspirações).
+Pastas: `brand/` (logo, monograma, ícone, Tico em pixel art e os scripts que os geram a partir de `assets/banner.svg`), `tokens/` (cores, tipo, espaço e as classes `sq-*`), `screens/` (telas-base do app e da landing; as imagens apontam para `/_blob/…` do canvas, troque por `brand/` ao reaproveitar), `references/` (inspirações).
 
 ## Conteúdo e voz
 
@@ -22,7 +22,7 @@ Exemplos reais do produto: "✏️ Correções", "🎯 Missão: Na padaria", "Na
 - **Wordmark** (`sotaque-logo.svg`, `sotaque-logo-reverse.svg`): "sotaque" com caron, til, circunflexo e grave em `mostarda`. É o logo principal; não redesenhe, não troque os acentos, não anime fora do banner. Em fundo claro use a versão floresta; em `floresta` ou na Noite, a reverse (creme).
 - **Monograma** (`sotaque-monogram.svg`, `sotaque-app-icon.svg`): o "ã" do wordmark. Ícone do app, favicon, avatar do bot no WhatsApp.
 - **Tico** (`tico.svg`, `tico-reverse.svg`): um papagaio-verdadeiro em pixel art 16×16, verde com rosto amarelo, testa azul e o penacho em forma de acento. Papagaio repete a fala e pega o sotaque: é o espírito do produto. Ele aparece em boas-vindas, macetes, estados vazios e celebrações (`TicoSays`); nunca no lugar do tutor, que é quem corrige. Sempre em múltiplos inteiros (32, 48, 64, 96px) e com `image-rendering: pixelated`, para os pixels ficarem nítidos. Sobre `floresta` ou na Noite use `tico-reverse.svg` (bico creme). O Tico é o único elemento pixelado da marca: o resto é chapado e arredondado.
-- **Tutores e ícones de tópico** (`docs/design/brand/pixel/` no repo): retratos 16×16 de Sam, Camille, Lucía, Giulia, Lin e Layla, um por idioma, e ícones dos tópicos (conversa, padaria, metrô, café). Mesma regra do Tico: pixelados, múltiplos inteiros, sobre círculo `mostarda-soft`. O retrato substitui a inicial do tutor no chat, na chamada de áudio e no seletor de idioma.
+- **Tutores e ícones de tópico** (`brand/pixel/`): retratos 16×16 de Sam, Camille, Lucía, Giulia, Lin e Layla, um por idioma, e ícones dos tópicos (conversa, padaria, metrô, café). Mesma regra do Tico: pixelados, múltiplos inteiros, sobre círculo `mostarda-soft`. O retrato substitui a inicial do tutor no chat, na chamada de áudio e no seletor de idioma.
 - Área de respiro do logo: a altura do "a" em todos os lados. Tamanho mínimo do wordmark: 96px de largura.
 
 ## Cor
@@ -57,3 +57,11 @@ Exemplos reais do produto: "✏️ Correções", "🎯 Missão: Na padaria", "Na
 
 - Texto sempre 4.5:1 sobre o fundo nomeado no token (todas as notas de uso citam o fundo). Foco: anel `focus` de 3px.
 - Alvos de toque de no mínimo 44px; botões têm 52px.
+
+## Licença
+
+O código deste repositório (tokens, CSS, scripts e o HTML das telas) está sob a licença MIT (`LICENSE`).
+
+A marca **não** está incluída na licença MIT: o nome Sotaque, o wordmark, o monograma, o ícone do app, o Tico, os retratos dos tutores e as demais ilustrações em `brand/` e `assets/` são de Davi Alcanfor, com todos os direitos reservados. Use-os só nos projetos do Sotaque.
+
+As fontes (Fraunces, Figtree, Noto) são carregadas do Google Fonts e seguem a SIL Open Font License; nenhuma é distribuída aqui.
