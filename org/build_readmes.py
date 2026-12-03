@@ -29,7 +29,7 @@ META = {
     "agents": ("Tutoria: conversa, correção, voz e cartões, com Pydantic AI.", "serviço",
                [PYTHON, badge("FastAPI", "12372F", "fastapi"), badge("Pydantic AI", "12372F", "pydantic"), TYPED, LICENSE]),
     "channels": ("Gateways do WhatsApp e do Telegram.", "serviço",
-                 [PYTHON, badge("FastAPI", "12372F", "fastapi"), badge("WhatsApp Cloud API", "12372F", "whatsapp"), TYPED, LICENSE]),
+                 [badge("Go 1.26", "12372F", "go"), badge("WhatsApp Cloud API", "12372F", "whatsapp"), badge("Telegram Bot API", "12372F", "telegram"), LICENSE]),
     "app": ("App mobile em Kotlin Multiplatform.", "app",
             [badge("Kotlin 2.4", "12372F", "kotlin"), badge("Compose Multiplatform", "12372F", "jetpackcompose"), badge("Android", "12372F", "android"), LICENSE]),
     "database": ("Schema de análise, views, triggers, procedures e dados fictícios para o BI.", "serviço",
