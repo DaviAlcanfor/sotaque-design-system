@@ -43,7 +43,7 @@ As regras de uso (voz, logo, cor, tipografia, forma, iconografia e acessibilidad
 - **App (Compose):** as cores estão espelhadas em `designsystem/Color.kt` no sotaque-app, e os PNGs de pixel art saem dos SVGs de `brand/pixel/` (16×16, desenhados sem suavização).
 - **Web:** importe `tokens/tokens.css` e `tokens/bundle.css` e use as classes `sq-*`.
 - **Gerar a arte de novo:** `python brand/from_banner.py assets/banner.svg brand` (logo e monograma) e, depois dele, `python brand/pixel.py brand` (Tico, que substitui o rascunho vetorial do primeiro script), `python brand/sprites.py brand/pixel` (tutores e tópicos) e `python brand/flags.py brand/flags` (bandeiras).
-- **Ver as telas:** abra os arquivos de `screens/` num navegador. As imagens apontam para o canvas original; para reaproveitar, troque pelos arquivos de `brand/`.
+- **Ver as telas:** sirva a pasta (`python -m http.server` dentro de `screens/`) e abra os `.dc.html`. É o export do artifact, com as imagens em `screens/assets/` e o que roda as páginas em `screens/_runtime/`; para atualizar, exporte o projeto de novo e troque a pasta inteira.
 
 ## Tutores
 
